@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://clqfw8mxm538i"]
+[gd_scene format=4 uid="uid://clqfw8mxm538i"]
 
 [ext_resource type="Texture2D" uid="uid://bmigeosa61a8j" path="res://models/player_color_palette.jpg" id="1_14u5s"]
 [ext_resource type="Script" uid="uid://dyttydsptcev3" path="res://scenes/player.gd" id="2_4bsma"]
@@ -194,79 +194,134 @@ height = 18.0
 [sub_resource type="SphereShape3D" id="SphereShape3D_dqkch"]
 radius = 10.0
 
-[node name="player" type="CharacterBody3D" groups=["modules"]]
+[sub_resource type="Gradient" id="Gradient_dqkch"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 0.8117647, 0.32941177, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ufxgn"]
+gradient = SubResource("Gradient_dqkch")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_18sd2"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+direction = Vector3(0, 0, 1)
+spread = 0.0
+initial_velocity_min = 2.0
+initial_velocity_max = 10.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = 39.999985
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.99999774
+linear_accel_max = 4.9999976
+scale_min = 0.099999994
+scale_max = 0.29999998
+color_initial_ramp = SubResource("GradientTexture1D_ufxgn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rjqrw"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_7fy4c"]
+material = SubResource("StandardMaterial3D_rjqrw")
+
+[node name="player" type="CharacterBody3D" unique_id=2107804905 groups=["modules"]]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 collision_mask = 16
 axis_lock_linear_y = true
 script = ExtResource("2_4bsma")
 
-[node name="Body" type="MeshInstance3D" parent="."]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=409442983]
 transform = Transform3D(1.92952, 0, 0, 0, 0.56582, 0, 0, 0, 2.68508, 0, 0.51886, 0.0144567)
 mesh = SubResource("ArrayMesh_xs748")
 skeleton = NodePath("")
 
-[node name="Wings" type="MeshInstance3D" parent="."]
+[node name="Wings" type="MeshInstance3D" parent="." unique_id=2136085288]
 transform = Transform3D(1.17119, 0, 0, 0, 0.346748, 0, 0, 0, 1.75407, 0, 0.51886, -0.796724)
 mesh = SubResource("ArrayMesh_3165f")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("3_0jvji")
 
-[node name="Engine" type="MeshInstance3D" parent="."]
+[node name="Engine" type="MeshInstance3D" parent="." unique_id=1241714441]
 transform = Transform3D(1.24414, 0, 0, 0, 0.62123, 0, 0, 0, 1, 0, 0.51886, 3.68932)
 mesh = SubResource("ArrayMesh_8xndo")
 skeleton = NodePath("")
 
-[node name="Jets" type="MeshInstance3D" parent="."]
+[node name="Jets" type="MeshInstance3D" parent="." unique_id=585840841]
 transform = Transform3D(0.523746, 0, 0, 0, 0, -0.523746, 0, 1.26748, 0, 0, 0.617197, 5.48772)
 mesh = SubResource("ArrayMesh_b1vpx")
 skeleton = NodePath("")
 
-[node name="Weapon" type="MeshInstance3D" parent="."]
+[node name="Weapon" type="MeshInstance3D" parent="." unique_id=591806304]
 transform = Transform3D(0.509795, 0, 0, 0, 0, -0.509795, 0, 1.54968, 0, 0, 0.524698, -3.62061)
 mesh = SubResource("ArrayMesh_qui4i")
 skeleton = NodePath("")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1621432481]
+visible = false
 shape = SubResource("SphereShape3D_7m31i")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=801982669]
+visible = false
 collision_mask = 42
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1661265119]
 shape = SubResource("SphereShape3D_7m31i")
 
-[node name="Weapons" type="Node3D" parent="."]
+[node name="Weapons" type="Node3D" parent="." unique_id=1481359945]
 
-[node name="Main" type="Node3D" parent="Weapons"]
+[node name="Main" type="Node3D" parent="Weapons" unique_id=1435042202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.58218)
 script = ExtResource("4_dqkch")
 
-[node name="Direction" type="Node3D" parent="Weapons/Main"]
+[node name="Direction" type="Node3D" parent="Weapons/Main" unique_id=1301032473]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
-[node name="Left" type="Node3D" parent="Weapons"]
+[node name="Left" type="Node3D" parent="Weapons" unique_id=464950147]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.06843, 0, -2.54114)
 script = ExtResource("4_dqkch")
 
-[node name="Direction" type="Node3D" parent="Weapons/Left"]
+[node name="Direction" type="Node3D" parent="Weapons/Left" unique_id=1678837566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
-[node name="Right" type="Node3D" parent="Weapons"]
+[node name="Right" type="Node3D" parent="Weapons" unique_id=1851247270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -2.575)
 script = ExtResource("4_dqkch")
 
-[node name="Direction" type="Node3D" parent="Weapons/Right"]
+[node name="Direction" type="Node3D" parent="Weapons/Right" unique_id=1857895911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
-[node name="Shield" type="Area3D" parent="."]
+[node name="Shield" type="Area3D" parent="." unique_id=912649714]
 
-[node name="Sphere" type="MeshInstance3D" parent="Shield"]
+[node name="Sphere" type="MeshInstance3D" parent="Shield" unique_id=352280599]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29069, 0.350571)
 mesh = SubResource("SphereMesh_dqkch")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Shield"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shield" unique_id=1316802803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.529259, 0)
 shape = SubResource("SphereShape3D_dqkch")
+
+[node name="Flames" type="Node3D" parent="." unique_id=2065934535]
+
+[node name="LeftFlame" type="GPUParticles3D" parent="Flames" unique_id=159506154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4562186, 0.4258554, 7.1205864)
+amount = 150
+lifetime = 0.3
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_18sd2")
+draw_pass_1 = SubResource("QuadMesh_7fy4c")
+
+[node name="RightFlame" type="GPUParticles3D" parent="Flames" unique_id=992760297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.591, 0.42, 7.12)
+amount = 150
+lifetime = 0.3
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_18sd2")
+draw_pass_1 = SubResource("QuadMesh_7fy4c")
 
 [connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="area_entered" from="Shield" to="." method="_on_shield_area_entered"]
